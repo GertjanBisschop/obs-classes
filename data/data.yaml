@@ -1,0 +1,14 @@
+observable_property_subclasses:
+- id: peh:HeartRate
+  name: "HeartRate"
+  description: "A heartrate measurement."
+  subClassOf: peh:ObservableProperty
+  unit: "bpm"
+
+observable_properties:
+- id: peh:a7ff3e0e-917e-4232-b433-cf62cfa8aaf4
+  name: "HeartRateMeasurement-Study00993312"
+  description: "A HeartRateMeasurement for Study 00993312"
+  has_observable_property_type:
+  - peh:HeartRate
+

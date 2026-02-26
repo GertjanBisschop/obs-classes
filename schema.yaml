@@ -1,0 +1,113 @@
+id: https://w3id.org/peh/terms
+name: PEH-Ontology
+prefixes:
+  rdf: http://www.w3.org/1999/02/22-rdf-syntax-ns#
+  owl: http://www.w3.org/2002/07/owl#
+  xsd: http://www.w3.org/2001/XMLSchema#
+  linkml: https://w3id.org/linkml/
+  schema: http://schema.org/
+  peh: http://w3id.org/peh/terms/
+  rdfs: http://www.w3.org/2000/01/rdf-schema#
+  dcterms: http://purl.org/dc/terms/ 
+default_prefix: peh
+
+imports:
+  - linkml:types
+emit_prefixes:
+  - rdf
+  - owl
+  - linkml
+  - schema
+  - rdfs
+  - peh
+  - xsd
+  - dcterms
+
+classes:
+  Container:
+    class_uri: owl:Ontology
+    tree_root: true
+    slots:
+      - observable_property_subclasses
+      - observable_properties
+      - indicator_subclasses
+
+  ObservableProperty:
+    class_uri: peh:ObservableProperty
+    description: >
+      Root class ObservableProperties.
+    slots:
+      - name
+      - id
+      - description
+      - has_observable_property_type
+      - unit
+
+  ObservablePropertySubClass:
+    class_uri: owl:Class
+    description: >
+      Template class used to generate OWL Classes.
+    slots:
+      - name
+      - id
+      - description
+      - subClassOf
+      - unit
+
+  IndicatorSubClass:
+    class_uri: owl:Class
+    description: >
+      Template class used to generate OWL Classes.
+    slots:
+      - name
+      - id
+      - description
+      - subClassOf
+
+  Any:
+    class_uri: linkml:Any
+
+slots:
+  id:
+    identifier: True
+    range: uriorcurie
+
+  has_observable_property_type:
+    slot_uri: rdf:type
+    multivalued: true
+    range: Any
+    any_of:
+      - range: ObservablePropertySubClass
+      - range: IndicatorSubClass
+
+  name:
+    slot_uri: rdfs:label
+    range: string
+
+  description:
+    slot_uri: http://purl.org/dc/terms/description
+    range: string
+
+  subClassOf:
+    slot_uri: rdfs:subClassOf
+    range: ObservableProperty
+
+  observable_property_subclasses:
+    range: ObservablePropertySubClass
+    inlined_as_list: true
+    multivalued: true
+
+  indicator_subclasses:
+    range: IndicatorSubClass
+    inlined_as_list: true
+    multivalued: true
+
+  observable_properties:
+    range: ObservableProperty
+    inlined_as_list: true
+    multivalued: true
+
+  unit:
+    range: string
+
+  
