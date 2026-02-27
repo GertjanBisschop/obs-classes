@@ -90,7 +90,7 @@ slots:
 
   subClassOf:
     slot_uri: rdfs:subClassOf
-    range: ObservableProperty
+    range: ObservablePropertySubClass
 
   observable_property_subclasses:
     range: ObservablePropertySubClass
